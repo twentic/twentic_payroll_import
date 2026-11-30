@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="payroll_sheet_config_view_list" model="ir.ui.view">
+        <field name="name">payroll.sheet.config.list</field>
+        <field name="model">payroll.sheet.config</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="payroll_sheet_config_view_form" model="ir.ui.view">
+        <field name="name">payroll.sheet.config.form</field>
+        <field name="model">payroll.sheet.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_import" type="object" string="Importar nóminas" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="p. ej. Costes de la gestoría"/></h1>
+                    </div>
+                    <group>
+                        <group string="Asiento">
+                            <field name="journal_id"/>
+                            <field name="ref_template"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Lectura del Excel">
+                            <field name="layout"/>
+                            <field name="sheet_name"/>
+                            <field name="employee_name_column" invisible="layout != 'rows'" required="layout == 'rows'"/>
+                            <field name="employee_code_column" invisible="layout != 'rows'"/>
+                            <field name="label_columns" invisible="layout != 'columns'"/>
+                            <field name="first_employee_column" invisible="layout != 'columns'" required="layout == 'columns'"/>
+                            <field name="employee_code_row" invisible="layout != 'columns'"/>
+                            <field name="employee_name_rows" invisible="layout != 'columns'" required="layout == 'columns'"/>
+                            <field name="stop_text"/>
+                        </group>
+                        <group string="Trabajadores">
+                            <field name="partner_match"/>
+                            <field name="create_missing_partners"/>
+                            <field name="partner_category_id" invisible="not create_missing_partners or partner_match == 'employee'"/>
+                        </group>
+                        <group string="Pago de las nóminas">
+                            <field name="payment_journal_id"/>
+                            <field name="payment_method_line_id" invisible="not payment_journal_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Columnas" name="columns">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="column"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="account_id"/>
+                                    <field name="side"/>
+                                    <field name="sign_mode" optional="hide"/>
+                                    <field name="grouping"/>
+                                    <field name="analytic_department" optional="show" invisible="grouping != 'employee'"/>
+                                    <field name="partner_id" optional="show" readonly="grouping == 'employee'"/>
+                                    <field name="tax_id" optional="show"/>
+                                    <field name="tax_role" optional="show" invisible="not tax_id"/>
+                                    <field name="tax_tag_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                Cada columna indica a qué cuenta va el importe de esa columna del Excel, en qué lado,
+                                si se suma en un apunte total o se refleja un apunte por trabajador, y si el apunte
+                                lleva las etiquetas de un impuesto (p. ej. las retenciones del modelo 111).
+                                Con el Excel «por columna», la columna de esta lista es el código o el nombre del
+                                concepto (p. ej. «999» o «TOTAL LIQUIDO») o el número de fila con «#» (p. ej. «#39»).
+                                La agrupación por departamento, o la opción «Analítica del departamento», ponen la
+                                cuenta analítica del departamento de cada trabajador (Empleados › Departamentos).
+                                Las columnas del Excel que no estén aquí se ignoran; si el asiento no cuadra,
+                                falta configurar alguna columna con importes. Una misma columna puede ir a dos
+                                cuentas (p. ej. la Seguridad Social a cargo de la empresa: gasto al Debe y
+                                organismos de la Seguridad Social al Haber).
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payroll_sheet_config" model="ir.actions.act_window">
+        <field name="name">Importación de nóminas</field>
+        <field name="res_model">payroll.sheet.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea una configuración de importación de nóminas</p>
+            <p>Indica qué columna del Excel de la gestoría va a cada cuenta.</p>
+        </field>
+    </record>
+</odoo>

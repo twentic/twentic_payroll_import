@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_payroll_sheet_import"
+              name="Importar nóminas"
+              parent="account.account_transactions_menu"
+              action="action_payroll_sheet_import_wizard"
+              groups="account.group_account_user"
+              sequence="40"/>
+    <menuitem id="menu_payroll_sheet_config"
+              name="Importación de nóminas"
+              parent="account.account_account_menu"
+              action="action_payroll_sheet_config"
+              groups="account.group_account_manager"
+              sequence="20"/>
+</odoo>
