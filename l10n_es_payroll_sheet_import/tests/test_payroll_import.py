@@ -80,8 +80,8 @@ class TestPayrollSheetImport(AccountTestInvoicingCommon):
 
     def test_import(self):
         rows = [
-            ["", "000004", "CERON PROVENCIO,SALVADOR", 5965.97, "", 5965.97, -1950.28, "", 4015.69],
-            ["", "000012", "HERNANDEZ MARTINEZ,DAVID", 2103.31, -155.87, 2103.31, -287.73, 823.64, 1659.71],
+            ["", "000001", "GARCIA LOPEZ,MARIA", 3000.00, -190.00, 3000.00, -450.00, 900.00, 2360.00],
+            ["", "000002", "MARTIN SANZ,PABLO", 2000.00, -120.00, 2000.00, -280.00, 600.00, 1600.00],
         ]
         action = self._wizard(rows).action_import()
         move = self.env["account.move"].browse(action["res_id"])
@@ -89,16 +89,16 @@ class TestPayrollSheetImport(AccountTestInvoicingCommon):
         self.assertEqual(str(move.date), "2026-10-31")
         self.assertEqual(move.ref, "Nóminas DEL 01/10/2026 AL 31/10/2026")
         bal = lambda account: sum(move.line_ids.filtered(lambda l: l.account_id == account).mapped("balance"))  # noqa: E731
-        self.assertAlmostEqual(bal(self.a640), 8069.28)
-        self.assertAlmostEqual(bal(self.a642), 823.64)
-        self.assertAlmostEqual(bal(self.a476), -979.51)
-        self.assertAlmostEqual(bal(self.a4751), -2238.01)
-        self.assertAlmostEqual(bal(self.a465), -5675.40)
+        self.assertAlmostEqual(bal(self.a640), 5000.00)
+        self.assertAlmostEqual(bal(self.a642), 1500.00)
+        self.assertAlmostEqual(bal(self.a476), -1810.00)
+        self.assertAlmostEqual(bal(self.a4751), -730.00)
+        self.assertAlmostEqual(bal(self.a465), -3960.00)
         # one line per worker on 465, one total line elsewhere
         self.assertEqual(len(move.line_ids.filtered(lambda l: l.account_id == self.a465)), 2)
         self.assertEqual(len(move.line_ids.filtered(lambda l: l.account_id == self.a640)), 1)
         workers = move.line_ids.filtered(lambda l: l.account_id == self.a465).partner_id
-        employees = self.env["hr.employee"].search([("payroll_code", "in", ["000004", "000012"])])
+        employees = self.env["hr.employee"].search([("payroll_code", "in", ["000001", "000002"])])
         self.assertEqual(len(employees), 2)
         self.assertEqual(workers, employees.work_contact_id)
         base_line = move.line_ids.filtered(lambda l: l.account_id == self.a640)
@@ -109,7 +109,7 @@ class TestPayrollSheetImport(AccountTestInvoicingCommon):
         self.assertEqual(tax_line.tax_tag_ids, self.tag_tax)
         # the real withholding of the sheet is kept, also after posting
         move.action_post()
-        self.assertAlmostEqual(sum(move.line_ids.filtered(lambda l: l.account_id == self.a4751).mapped("balance")), -2238.01)
+        self.assertAlmostEqual(sum(move.line_ids.filtered(lambda l: l.account_id == self.a4751).mapped("balance")), -730.00)
         self.assertEqual(move.payroll_config_id, self.config)
         # pay the net salaries
         bank = self.company_data["default_journal_bank"]
@@ -121,15 +121,15 @@ class TestPayrollSheetImport(AccountTestInvoicingCommon):
         net_lines = move.line_ids.filtered(lambda l: l.account_id == self.a465)
         payments = self.env["account.payment"].search([("partner_id", "in", net_lines.partner_id.ids)])
         self.assertEqual(len(payments), 2)
-        self.assertAlmostEqual(sum(payments.mapped("amount")), 5675.40)
+        self.assertAlmostEqual(sum(payments.mapped("amount")), 3960.00)
         # second import of the same month reuses the partners and is blocked as duplicate
         with self.assertRaises(ValidationError):
             self._wizard(rows).action_import()
-        self.assertEqual(self.env["hr.employee"].search_count([("payroll_code", "in", ["000004", "000012"])]), 2)
+        self.assertEqual(self.env["hr.employee"].search_count([("payroll_code", "in", ["000001", "000002"])]), 2)
 
     def test_unbalanced(self):
         self.config.line_ids.filtered(lambda l: l.column == "DTO.IRPF").unlink()
-        rows = [["", "000004", "CERON PROVENCIO,SALVADOR", 5965.97, "", 5965.97, -1950.28, "", 4015.69]]
+        rows = [["", "000001", "GARCIA LOPEZ,MARIA", 3000.00, -190.00, 3000.00, -450.00, 900.00, 2360.00]]
         with self.assertRaisesRegex(ValidationError, "no cuadra"):
             self._wizard(rows).action_import()
 

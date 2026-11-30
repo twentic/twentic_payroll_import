@@ -1,13 +1,14 @@
 {
-    "name": "Importación de nóminas desde Excel",
-    "summary": "Genera el asiento contable de nóminas a partir del Excel de la gestoría, "
-    "con un configurador de columnas, cuentas, agrupación e impuestos",
-    "version": "19.0.3.0.0",
-    "category": "Accounting/Accounting",
+    "name": "Spain Payroll Import",
+    "summary": "Import the payroll bureau's monthly Excel into an accounting entry, "
+    "with a configurable mapping of columns, accounts, grouping and taxes",
+    "version": "19.0.1.0.0",
+    "category": "Accounting/Localizations",
     "author": "twenTIC",
     "website": "https://www.twentic.com",
     "license": "LGPL-3",
-    "depends": ["account", "hr"],
+    "support": "apps@twentic.com",
+    "depends": ["account", "hr", "l10n_es"],
     "external_dependencies": {"python": ["xlrd", "openpyxl"]},
     "data": [
         "security/ir.model.access.csv",
@@ -18,5 +19,6 @@
         "views/hr_department_views.xml",
         "views/menus.xml",
     ],
+    "images": ["static/description/banner.png"],
     "installable": True,
 }
