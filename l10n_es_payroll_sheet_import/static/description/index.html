@@ -1,0 +1,110 @@
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2 class="oe_slogan" style="color:#0c9a44;">Spain Payroll Import</h2>
+      <h3 class="oe_slogan" style="font-weight:300;">
+        Turn the payroll bureau's monthly Excel into a balanced journal entry —
+        with IRPF (model 111) and SEPA payments.
+      </h3>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3 class="oe_slogan">What it does</h3>
+    </div>
+    <div class="oe_span6">
+      <ul>
+        <li>Reads the monthly payroll summary your bureau sends in Excel (.xls, .xlsx) or CSV.</li>
+        <li>Builds the accounting entry automatically, grouped by total, by department or by employee.</li>
+        <li>Previews the entry and checks that it balances before posting it.</li>
+        <li>Pays the net salaries from the entry, one payment per employee.</li>
+      </ul>
+    </div>
+    <div class="oe_span6">
+      <ul>
+        <li>Per-company setup: journal, how each employee is matched, and a mapping for every Excel column.</li>
+        <li>For each column: account, debit/credit, grouping, department analytics and tax.</li>
+        <li>Works on Odoo Community and Enterprise.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span6">
+      <h3 class="oe_slogan">Two Excel layouts</h3>
+      <p class="oe_mt32">
+        One employee per row, or one employee per column with the concepts in rows
+        (the "Resum" produced by payroll software such as A3Nom or Sage Nóminas).
+        You choose the sheet to read and the period.
+      </p>
+    </div>
+    <div class="oe_span6">
+      <h3 class="oe_slogan">IRPF, model 111</h3>
+      <p class="oe_mt32">
+        Withholdings are tagged with the model 111 boxes. The optional
+        "tax base only" mode reports the 111 bases without changing the entry.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3 class="oe_slogan">Pay the salaries</h3>
+      <p>
+        The "Pay payroll" button on the entry creates one payment per employee for the
+        net amount (465). Grouping depends on what you have installed:
+      </p>
+      <ul>
+        <li><b>Enterprise</b>: payments are grouped into a SEPA batch payment.</li>
+        <li><b>OCA</b>: with the companion module and <code>account_payment_order</code>,
+            a SEPA credit transfer payment order is created instead.</li>
+        <li><b>Neither</b>: plain customer payments, one per employee.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h3 class="oe_slogan">How it differs from the OCA module</h3>
+      <p>
+        Inspired by the OCA <code>account_payroll_sheet_import</code>, this is an
+        independent implementation focused on Spain:
+      </p>
+      <ul>
+        <li>Reads the real file layouts of Spanish payroll bureaus, including the column format.</li>
+        <li>IRPF model 111 tags and "tax base only" rows.</li>
+        <li>Grouping by department with the department's analytic account.</li>
+        <li>Net-salary payments with a SEPA batch (Enterprise) or a SEPA payment order (OCA).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span6">
+      <h3 class="oe_slogan">Requirements</h3>
+      <ul>
+        <li>Odoo 19.0, Community or Enterprise.</li>
+        <li>Spanish accounting localization (<code>l10n_es</code>).</li>
+        <li>Python: <code>openpyxl</code>, <code>xlrd</code>.</li>
+      </ul>
+    </div>
+    <div class="oe_span6">
+      <h3 class="oe_slogan">Free &amp; open source</h3>
+      <p>
+        Published free of charge under the LGPL-3 license. Questions and feedback:
+        <a href="mailto:apps@twentic.com">apps@twentic.com</a>.
+      </p>
+    </div>
+  </div>
+</section>
