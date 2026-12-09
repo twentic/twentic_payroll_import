@@ -5,6 +5,7 @@ import openpyxl
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
+from odoo.tools import file_open
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -235,3 +236,72 @@ class TestPayrollSheetImportColumns(TestPayrollSheetImport):
             {k for line in ss for k in line.analytic_distribution},
             {str(self.an_prod.id), str(self.an_adm.id)},
         )
+
+
+@tagged("post_install", "-at_install")
+class TestPayrollSheetImportDemo(AccountTestInvoicingCommon):
+    """AC-3: the two example configurations load and, with the demo Excel, the entry balances."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        groups = "group_ids" if "group_ids" in cls.env.user._fields else "groups_id"
+        cls.env.user.write({groups: [(4, cls.env.ref("hr.group_hr_user").id)]})
+
+    def test_demo_setup_is_idempotent(self):
+        first = self.env["payroll.sheet.config"]._setup_demo_data()
+        self.assertEqual(len(first), 2)
+        again = self.env["payroll.sheet.config"]._setup_demo_data()
+        self.assertEqual(len(again), 2)
+        self.assertEqual(
+            self.env["payroll.sheet.config"].search_count(
+                [("name", "like", "Demo nóminas")]
+            ),
+            2,
+        )
+
+    def test_demo_rows_excel_balances(self):
+        config = self.env["payroll.sheet.config"]._setup_demo_data().filtered(
+            lambda c: c.name == "Demo nóminas (por filas)"
+        )
+        with file_open(
+            "l10n_es_payroll_sheet_import/static/src/ejemplo_nominas_filas.xlsx", "rb"
+        ) as fh:
+            data = base64.b64encode(fh.read()).decode()
+        wizard = self.env["payroll.sheet.import.wizard"].create(
+            {"config_id": config.id, "file": data, "filename": "ejemplo_nominas_filas.xlsx"}
+        )
+        move = self.env["account.move"].browse(wizard.action_import()["res_id"])
+        debit = sum(move.line_ids.mapped("debit"))
+        credit = sum(move.line_ids.mapped("credit"))
+        self.assertAlmostEqual(debit, credit)
+        self.assertAlmostEqual(debit, 6500.0)
+        # the 111 withholding carries its tax tags
+        self.assertTrue(move.line_ids.filtered("tax_tag_ids"))
+
+
+@tagged("post_install", "-at_install")
+class TestPayrollSheetImportBatch(TestPayrollSheetImport):
+    """«Pagar nóminas» groups payments into a SEPA batch when account_batch_payment is installed."""
+
+    test_import = None
+    test_unbalanced = None
+
+    def test_pay_with_batch(self):
+        if "account.batch.payment" not in self.env:
+            self.skipTest("account_batch_payment no instalado")
+        rows = [["", "000001", "GARCIA LOPEZ,MARIA", 3000.00, -190.00, 3000.00, -450.00, 900.00, 2360.00]]
+        move = self.env["account.move"].browse(self._wizard(rows).action_import()["res_id"])
+        move.action_post()
+        bank = self.company_data["default_journal_bank"]
+        method_line = bank.outbound_payment_method_line_ids.filtered(
+            lambda l: l.payment_method_id.payment_type == "outbound"
+        )[:1] or bank.outbound_payment_method_line_ids[:1]
+        self.config.write(
+            {"payment_journal_id": bank.id, "payment_method_line_id": method_line.id}
+        )
+        action = move.action_payroll_pay()
+        self.assertEqual(action.get("res_model"), "account.batch.payment")
+        batch = self.env["account.batch.payment"].browse(action["res_id"])
+        self.assertEqual(len(batch.payment_ids), 1)
+        self.assertAlmostEqual(sum(batch.payment_ids.mapped("amount")), 2360.0)

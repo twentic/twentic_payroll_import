@@ -19,6 +19,7 @@
         "views/hr_department_views.xml",
         "views/menus.xml",
     ],
+    "demo": ["demo/payroll_demo.xml"],
     "images": ["static/description/banner.png"],
     "installable": True,
 }

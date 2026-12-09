@@ -138,6 +138,100 @@ class PayrollSheetConfig(models.Model):
             "context": {"default_config_id": self.id},
         }
 
+    @api.model
+    def _setup_demo_data(self):
+        """Create two ready-to-copy example configurations (one per layout) in the
+        current company, with the accounts and the IRPF (model 111) tax they use.
+        Idempotent: does nothing if the demo configurations already exist.
+        Also used by the tests."""
+        company = self.env.company
+        Account = self.env["account.account"]
+        existing = self.with_context(active_test=False).search(
+            [("name", "in", ["Demo nóminas (por filas)", "Demo nóminas (por columnas)"])]
+        )
+        if existing:
+            return existing
+
+        def acc(code, name, atype):
+            found = Account.search([("code", "=", code)], limit=1)
+            return found or Account.create({"code": code, "name": name, "account_type": atype})
+
+        a640 = acc("640000", "Sueldos y salarios", "expense")
+        a642 = acc("642000", "Seguridad Social a cargo de la empresa", "expense")
+        a476 = acc("476000", "Organismos de la Seguridad Social, acreedores", "liability_current")
+        a4751 = acc("475100", "H.P. acreedora por retenciones practicadas", "liability_current")
+        a465 = acc("465000", "Remuneraciones pendientes de pago", "liability_payable")
+        a465.reconcile = True
+
+        journal = self.env["account.journal"].search(
+            [("type", "=", "general"), ("company_id", "=", company.id)], limit=1
+        )
+
+        tax = self.env["account.tax"].search(
+            [("name", "=", "Retención IRPF trabajo (demo 111)"), ("company_id", "=", company.id)],
+            limit=1,
+        )
+        if not tax:
+            tag_base = self.env["account.account.tag"].create(
+                {"name": "Modelo 111 - casilla 02 (base) [demo]", "applicability": "taxes", "country_id": company.country_id.id}
+            )
+            tag_cuota = self.env["account.account.tag"].create(
+                {"name": "Modelo 111 - casilla 03 (cuota) [demo]", "applicability": "taxes", "country_id": company.country_id.id}
+            )
+            tax = self.env["account.tax"].create(
+                {
+                    "name": "Retención IRPF trabajo (demo 111)",
+                    "amount": -15,
+                    "amount_type": "percent",
+                    "type_tax_use": "purchase",
+                    "company_id": company.id,
+                    "invoice_repartition_line_ids": [
+                        (0, 0, {"repartition_type": "base", "tag_ids": [(6, 0, tag_base.ids)]}),
+                        (0, 0, {"repartition_type": "tax", "account_id": a4751.id, "tag_ids": [(6, 0, tag_cuota.ids)]}),
+                    ],
+                    "refund_repartition_line_ids": [
+                        (0, 0, {"repartition_type": "base"}),
+                        (0, 0, {"repartition_type": "tax", "account_id": a4751.id}),
+                    ],
+                }
+            )
+
+        rows = self.create(
+            {
+                "name": "Demo nóminas (por filas)",
+                "journal_id": journal.id,
+                "employee_name_column": "TRABAJADOR",
+                "employee_code_column": "B",
+                "line_ids": [
+                    (0, 0, {"column": "TOT.DEVENG", "account_id": a640.id, "side": "debit", "tax_id": tax.id, "tax_role": "base"}),
+                    (0, 0, {"column": "EMPRES.S.S", "account_id": a642.id, "side": "debit"}),
+                    (0, 0, {"column": "EMPRES.S.S", "account_id": a476.id, "side": "credit"}),
+                    (0, 0, {"column": "DT.SS.TRAB", "account_id": a476.id, "side": "credit"}),
+                    (0, 0, {"column": "DTO.IRPF", "account_id": a4751.id, "side": "credit", "tax_id": tax.id, "tax_role": "tax"}),
+                    (0, 0, {"column": "NETO", "account_id": a465.id, "side": "credit", "grouping": "employee"}),
+                ],
+            }
+        )
+        cols = self.create(
+            {
+                "name": "Demo nóminas (por columnas)",
+                "journal_id": journal.id,
+                "layout": "columns",
+                "first_employee_column": "D",
+                "employee_code_row": 4,
+                "employee_name_rows": "7,5,6",
+                "line_ids": [
+                    (0, 0, {"column": "TOTAL BRUTO", "account_id": a640.id, "side": "debit", "grouping": "employee", "analytic_department": True}),
+                    (0, 0, {"column": "SEGURIDAD SOCIAL EMPRESA", "account_id": a642.id, "side": "debit", "grouping": "department"}),
+                    (0, 0, {"column": "SEGURIDAD SOCIAL TOTAL", "account_id": a476.id, "side": "credit"}),
+                    (0, 0, {"column": "999", "account_id": a4751.id, "side": "credit", "tax_id": tax.id, "tax_role": "tax"}),
+                    (0, 0, {"column": "TOTAL LIQUIDO", "account_id": a465.id, "side": "credit", "grouping": "employee"}),
+                    (0, 0, {"column": "BASE I.R.P.F. DINERARIA", "account_id": a640.id, "side": "debit", "grouping": "employee", "tax_id": tax.id, "tax_role": "base_only"}),
+                ],
+            }
+        )
+        return rows + cols
+
 
 class PayrollSheetConfigLine(models.Model):
     _name = "payroll.sheet.config.line"

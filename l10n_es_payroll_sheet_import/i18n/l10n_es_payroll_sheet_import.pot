@@ -1,0 +1,817 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_es_payroll_sheet_import
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20260817\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 07:44+0000\n"
+"PO-Revision-Date: 2026-12-02 07:44+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid " (solo base fiscal)"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "%s (contrapartida)"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__active
+msgid "Active"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__grouping
+msgid "Agrupación"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__analytic_department
+msgid "Analítica del departamento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "Archivado"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "Asiento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid ""
+"Asiento generado desde el Excel de nóminas con la configuración «%(config)s»"
+" (%(n)s trabajadores)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__payment_journal_id
+msgid "Banco de pago"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__payment_journal_id
+msgid "Banco desde el que se pagan las nóminas."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__tax_role__base
+msgid "Base"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__tax_role
+msgid ""
+"Base: el apunte lleva las etiquetas de la base del impuesto (modelo 111, "
+"casilla 02). Cuota: las de la cuota (casilla 03). Solo base fiscal: la fila "
+"solo informa la base (p. ej. «BASE I.R.P.F. DINERARIA»); se generan dos "
+"apuntes del mismo importe en la cuenta indicada, uno al Debe con las "
+"etiquetas de la base y otro al Haber sin etiquetas, así que el asiento y la "
+"cuenta no cambian. Usa la agrupación por trabajador para que la declaración "
+"cuente los perceptores."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__partner_match
+msgid "Buscar el contacto por"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_name_column
+msgid ""
+"Cabecera (o letra de columna, p. ej. C) con el nombre del trabajador. La "
+"primera fila del Excel que contiene esta cabecera se toma como fila de "
+"cabeceras."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_code_column
+msgid ""
+"Cabecera o letra de columna (p. ej. B) con el código del trabajador o su "
+"NIF, según cómo se busque el contacto. Vacío: se busca por nombre."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid ""
+"Cada columna indica a qué cuenta va el importe de esa columna del Excel, en qué lado,\n"
+"                                si se suma en un apunte total o se refleja un apunte por trabajador, y si el apunte\n"
+"                                lleva las etiquetas de un impuesto (p. ej. las retenciones del modelo 111).\n"
+"                                Con el Excel «por columna», la columna de esta lista es el código o el nombre del\n"
+"                                concepto (p. ej. «999» o «TOTAL LIQUIDO») o el número de fila con «#» (p. ej. «#39»).\n"
+"                                La agrupación por departamento, o la opción «Analítica del departamento», ponen la\n"
+"                                cuenta analítica del departamento de cada trabajador (Empleados › Departamentos).\n"
+"                                Las columnas del Excel que no estén aquí se ignoran; si el asiento no cuadra,\n"
+"                                falta configurar alguna columna con importes. Una misma columna puede ir a dos\n"
+"                                cuentas (p. ej. la Seguridad Social a cargo de la empresa: gasto al Debe y\n"
+"                                organismos de la Seguridad Social al Haber)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_import_wizard_view_form
+msgid "Cancelar"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model,name:l10n_es_payroll_sheet_import.model_payroll_sheet_config_line
+msgid "Columna de la importación de nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__column
+msgid "Columna del Excel"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_code_column
+msgid "Columna del código / NIF"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_name_column
+msgid "Columna del trabajador"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "Columnas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__label_columns
+msgid "Columnas con el nombre del concepto"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__tax_role
+msgid "Como"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__config_id
+msgid "Config"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__config_id
+msgid "Configuración"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model,name:l10n_es_payroll_sheet_import.model_payroll_sheet_config
+msgid "Configuración de importación de nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "Contabiliza el asiento de nóminas antes de pagarlo."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__partner_id
+msgid ""
+"Contacto del apunte cuando se agrupa en total (p. ej. Tesorería General de "
+"la Seguridad Social)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__partner_id
+msgid "Contacto fijo"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__create_missing_partners
+msgid ""
+"Crea el empleado (o el contacto) de cada trabajador que no se encuentre, con"
+" su código de la gestoría."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.actions.act_window,help:l10n_es_payroll_sheet_import.action_payroll_sheet_config
+msgid "Crea una configuración de importación de nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_import_wizard_view_form
+msgid "Crear asiento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__create_missing_partners
+msgid "Crear los trabajadores que no existan"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__create_uid
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__create_uid
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__create_date
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__create_date
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__account_id
+msgid "Cuenta"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_hr_department__analytic_account_id
+msgid "Cuenta analítica"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_hr_department__analytic_account_id
+msgid ""
+"Cuenta analítica que se pone en los apuntes de nóminas de los trabajadores "
+"de este departamento (columnas configuradas con «Analítica del departamento»"
+" o agrupadas por departamento)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__tax_role__tax
+msgid "Cuota"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config__partner_match__code
+msgid "Código del trabajador = Referencia del contacto"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_hr_employee__payroll_code
+msgid ""
+"Código del trabajador en el programa de nóminas de la gestoría. Se usa para "
+"relacionar el Excel de nóminas con el empleado."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_hr_employee__payroll_code
+msgid "Código en la gestoría"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__side__debit
+msgid "Debe"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model,name:l10n_es_payroll_sheet_import.model_hr_department
+msgid "Department"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__journal_id
+msgid "Diario"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_hr_department__display_name
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__display_name
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__display_name
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__layout
+msgid "Disposición del Excel"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid ""
+"El asiento no cuadra: Debe %(d).2f / Haber %(c).2f (diferencia %(diff).2f).\n"
+"Revisa que todas las columnas con importes estén configuradas.\n"
+"\n"
+"%(detail)s"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config__partner_match__employee
+msgid "Empleado (código de la gestoría en su ficha)"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__partner_match
+msgid ""
+"Empleado: busca el empleado por el código de la gestoría (o por su nombre) y"
+" usa su contacto de trabajo."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model,name:l10n_es_payroll_sheet_import.model_hr_employee
+msgid "Employee"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__company_id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__company_id
+msgid "Empresa"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid ""
+"Estos trabajadores no existen como contacto:\n"
+"- %s"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__name
+msgid "Etiqueta"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__partner_category_id
+msgid "Etiqueta de los trabajadores creados"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__tax_tag_ids
+msgid "Etiquetas fiscales"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__file
+msgid "Excel de nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__date
+msgid "Fecha del asiento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_code_row
+msgid "Fila del código del trabajador"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_name_rows
+msgid "Filas del nombre"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__filename
+msgid "Filename"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__stop_text
+msgid "Fin de los datos"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "Formato no admitido. Sube un Excel (.xls o .xlsx) o un CSV."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__side__credit
+msgid "Haber"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__sheet_name
+msgid "Hoja"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_hr_department__id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.actions.act_window,name:l10n_es_payroll_sheet_import.action_payroll_sheet_config
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_account_bank_statement_line__payroll_config_id
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_account_move__payroll_config_id
+#: model:ir.ui.menu,name:l10n_es_payroll_sheet_import.menu_payroll_sheet_config
+msgid "Importación de nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/payroll_sheet_config.py:0
+#: model:ir.actions.act_window,name:l10n_es_payroll_sheet_import.action_payroll_sheet_import_wizard
+#: model:ir.ui.menu,name:l10n_es_payroll_sheet_import.menu_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_import_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.view_move_tree_payroll_import
+msgid "Importar nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model,name:l10n_es_payroll_sheet_import.model_payroll_sheet_import_wizard
+msgid "Importar nóminas desde Excel"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__tax_id
+msgid "Impuesto"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__tax_id
+msgid ""
+"Impuesto cuyas etiquetas se añaden al apunte para que salga en la "
+"declaración (p. ej. «Ret IRPF Trab» para el modelo 111)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "Indica el banco y el método de pago en la configuración «%s»."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/payroll_sheet_config.py:0
+msgid "Indica la columna del trabajador."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/payroll_sheet_config.py:0
+msgid "Indica la primera columna de trabajadores y las filas del nombre."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.actions.act_window,help:l10n_es_payroll_sheet_import.action_payroll_sheet_config
+msgid "Indica qué columna del Excel de la gestoría va a cada cuenta."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model,name:l10n_es_payroll_sheet_import.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "La configuración no tiene columnas."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__stop_text
+msgid ""
+"La lectura se para en la primera fila cuya primera celda con texto empieza "
+"por este texto."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "La primera columna de trabajadores tiene que ser una letra (p. ej. D)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__side
+msgid "Lado"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__write_uid
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__write_uid
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__write_date
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__write_date
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "Lectura del Excel"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__sign_mode__signed
+msgid "Los negativos van al lado contrario"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "Lote: %s."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__payment_method_line_id
+msgid "Método de pago"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config__partner_match__vat
+msgid "NIF del trabajador = NIF del contacto"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid ""
+"Ningún empleado tiene una cuenta bancaria de confianza para la transferencia:\n"
+"- %s"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "No quedan nóminas pendientes de pago en este asiento."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid ""
+"No se encuentra la columna «%(col)s» en el Excel. Cabeceras encontradas: "
+"%(found)s"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "No se encuentra la fila de cabeceras: ninguna fila contiene «%s»."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid ""
+"No se encuentra la fila «%(row)s» en el Excel. Conceptos encontrados: "
+"%(found)s"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "No se ha encontrado ningún trabajador en el Excel."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "No se ha podido leer el fichero: %s"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__name
+msgid "Nombre"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__sheet_name
+msgid "Nombre de la hoja del Excel que se lee. Vacío: la primera."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config__partner_match__name
+msgid "Nombre del trabajador = Nombre del contacto"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__payment_method_line_id
+msgid ""
+"Normalmente «Transferencias de crédito SEPA», para generar el fichero para "
+"el banco."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.view_move_form_payroll_pay
+msgid "Pagar nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "Pago de las nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "Pagos de nóminas"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "Pagos de nóminas creados: %s."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__analytic_department
+msgid ""
+"Pone en el apunte la cuenta analítica del departamento del trabajador. Con "
+"la agrupación por departamento se pone siempre."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__grouping__department
+msgid "Por departamento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__column
+msgid ""
+"Por fila: cabecera tal como aparece en el Excel (sin distinguir mayúsculas) "
+"o letra de columna (p. ej. M); si la cabecera está repetida, usa la letra. "
+"Por columna: código o nombre del concepto (p. ej. «999» o «TOTAL LIQUIDO») o"
+" el número de fila con «#» delante (p. ej. «#39»); si el nombre está "
+"repetido, usa el código o la fila."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__layout
+msgid ""
+"Por fila: una fila por trabajador y una columna por concepto. Por columna: "
+"una columna por trabajador y una fila por concepto (p. ej. el «Resum» de "
+"A3/Sage Nóminas)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__grouping__employee
+msgid "Por trabajador"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__first_employee_column
+msgid "Primera columna de trabajadores"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__ref
+msgid "Referencia"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__ref_template
+msgid "Referencia del asiento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config__sequence
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__sign_mode
+msgid "Signo"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/models/account_move.py:0
+msgid "Sin cuenta bancaria de confianza (pagar aparte): %s."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid "Sin departamento"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__tax_role__base_only
+msgid "Solo base fiscal"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__first_employee_column
+msgid ""
+"Solo por columna: letra de la primera columna con datos de un trabajador."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__label_columns
+msgid ""
+"Solo por columna: letras de las columnas donde está el código o el nombre de"
+" cada concepto (p. ej. «A,B,C»). Cada fila se reconoce por cualquiera de "
+"esos textos."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_code_row
+msgid ""
+"Solo por columna: número de fila (como en Excel) con el código del "
+"trabajador en la gestoría."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__employee_name_rows
+msgid ""
+"Solo por columna: números de fila que forman el nombre, en el orden en que "
+"se juntan (p. ej. «7,5,6»: nombre, primer apellido y segundo apellido)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__name
+msgid "Texto del apunte. Vacío: la cabecera de la columna."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__grouping__total
+msgid "Total"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__grouping
+msgid ""
+"Total: un único apunte con la suma de la columna. Por departamento: un "
+"apunte por departamento de los trabajadores, con su cuenta analítica. Por "
+"trabajador: un apunte por trabajador con su contacto."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "Trabajadores"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config__layout__columns
+msgid "Un trabajador por columna (los conceptos en filas)"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config__layout__rows
+msgid "Un trabajador por fila (los conceptos en columnas)"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__date
+msgid "Vacío: el último día del periodo del Excel."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields.selection,name:l10n_es_payroll_sheet_import.selection__payroll_sheet_config_line__sign_mode__abs
+msgid "Valor absoluto"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config_line__sign_mode
+msgid ""
+"Valor absoluto: el importe va siempre al lado indicado aunque en el Excel "
+"sea negativo (p. ej. las retenciones, que la gestoría pone en negativo)."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,field_description:l10n_es_payroll_sheet_import.field_payroll_sheet_import_wizard__summary
+msgid "Vista previa"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#. odoo-python
+#: code:addons/l10n_es_payroll_sheet_import/wizard/payroll_sheet_import_wizard.py:0
+msgid ""
+"Ya existe un asiento de nóminas con la referencia «%s» en el diario %s. "
+"Cambia la referencia si quieres importarlo otra vez."
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model_terms:ir.ui.view,arch_db:l10n_es_payroll_sheet_import.payroll_sheet_config_view_form
+msgid "p. ej. Costes de la gestoría"
+msgstr ""
+
+#. module: l10n_es_payroll_sheet_import
+#: model:ir.model.fields,help:l10n_es_payroll_sheet_import.field_payroll_sheet_config__ref_template
+msgid ""
+"{period} se sustituye por el periodo que figura en el Excel (p. ej. «DEL "
+"01/10/2026 AL 31/10/2026»)."
+msgstr ""
