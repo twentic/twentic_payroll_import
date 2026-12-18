@@ -3,4 +3,5 @@ access_payroll_sheet_config_manager,payroll.sheet.config manager,model_payroll_s
 access_payroll_sheet_config_user,payroll.sheet.config user,model_payroll_sheet_config,account.group_account_user,1,0,0,0
 access_payroll_sheet_config_line_manager,payroll.sheet.config.line manager,model_payroll_sheet_config_line,account.group_account_manager,1,1,1,1
 access_payroll_sheet_config_line_user,payroll.sheet.config.line user,model_payroll_sheet_config_line,account.group_account_user,1,0,0,0
+access_payroll_sheet_import_wizard_manager,payroll.sheet.import.wizard manager,model_payroll_sheet_import_wizard,account.group_account_manager,1,1,1,1
 access_payroll_sheet_import_wizard,payroll.sheet.import.wizard,model_payroll_sheet_import_wizard,account.group_account_user,1,1,1,1
